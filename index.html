@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOR YOU ❤️</title>
+    <style>
+        /* Gaya Visual */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #ffe4e1; /* Warna pink lembut */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            z-index: 10;
+            max-width: 400px;
+            border: 2px solid #ffb6c1;
+        }
+
+        h1 { color: #d00000; }
+        p { color: #555; line-height: 1.6; }
+
+        .btn {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.3s;
+        }
+
+        .btn:hover { transform: scale(1.1); background: #ff758f; }
+
+        /* Animasi Kelopak Bunga/Hati */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 1.5rem;
+            user-select: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1 id="headline">HI DARLINN! ❤️</h1>
+        <p id="message">I GOT MESSAGE FOR YA</p>
+        <button class="btn" onclick="tampilkanPesan()">Klik di Sini</button>
+    </div>
+
+    <script>
+        // Fungsi untuk mengganti teks
+        function tampilkanPesan() {
+            const headline = document.getElementById('headline');
+            const message = document.getElementById('message');
+            
+            headline.innerText = "I LOVE U SM!";
+            message.innerText = "THANKYOU FOR LOVIN ME, I HOPE WE WILL BE TOGETHER 4EVER ✨";
+            
+            // Mulai buat hujan hati setelah diklik
+            setInterval(createHeart, 300);
+        }
+
+        // Fungsi untuk membuat efek hati jatuh
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️'; // Bisa diganti dengan '🌸' atau '💕'
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 2 + 3 + "s"; // Antara 3-5 detik
+            heart.style.opacity = Math.random();
+            
+            document.body.appendChild(heart);
+
+            // Hapus elemen setelah jatuh agar tidak berat
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
